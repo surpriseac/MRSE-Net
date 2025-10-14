@@ -122,12 +122,11 @@ class Working:
                     if results_val['r2'].mean() > best_val_r2:
                         best_val_r2 = results_val['r2'].mean()
                     results_test = self.base_testing(pattern=_model, test_tensor=test_tensor)
-                    if results_test['rmse'].mean() < best_test_rmse:
-                        best_test_rmse = results_test['rmse'].mean()
-                        best_test = results_test
-                        best_epoch = epoch
-                        torch.save(_model, f=self.log_dir / f'fold{fold_num}' / 'model.pth')
-                        numpy.save(self.log_dir / f'fold{fold_num}' / 'result.npy', numpy.array(results_test['test_temp']))
+                    best_test_rmse = results_test['rmse'].mean()
+                    best_test = results_test
+                    best_epoch = epoch
+                    torch.save(_model, f=self.log_dir / f'fold{fold_num}' / 'model.pth')
+                    numpy.save(self.log_dir / f'fold{fold_num}' / 'result.npy', numpy.array(results_test['test_temp']))
                 if best_test is not None:
                     pbar.set_postfix(
                         AVG=f"{best_test['rmse'].mean():.4f},{best_test['r2'].mean():.4f}({epoch}/{best_epoch})",
@@ -303,3 +302,4 @@ def call_phone(name, rmses, r2s, url="https://api.day.app/dGMrpyTtxnKBU3KKUo7LNM
         )
     except requests.exceptions.RequestException as e:
         pass
+
