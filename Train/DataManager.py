@@ -36,7 +36,7 @@ class DataManager:
     targets_name = ["clay", "silt", "sand"]
 
     def ICRAF(self, target=None):
-        self.SSL = "ICRAF模型-M"
+        self.SSL = "ICRAF"
         file_name = self.prj_path / "Sources" / "ICRAF_P1075_V3_C.csv"
         wave_length = [f"scan_visnir.{i}_ref" for i in range(400, 2450, 2)]
         DP = pandas.read_csv(file_name, header=0)
@@ -99,3 +99,4 @@ class DataManager:
 
 if __name__ == '__main__':
     DMR = DataManager(isICRAF=False, target=None)
+
