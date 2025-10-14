@@ -92,17 +92,16 @@ class MainNet(nn.Module):
 if __name__ == '__main__':
     DMR = DataManager(isICRAF=True, target=None, drop_rate=3)
     configures = {
-        "parent": "测试梯度/0818",
+        "parent": "M_MSRA/0818",
         'seed': 0,
-        "version": f"ICRAF-A01无不确定加权",
-        # "version": f"LUCAS-B02不确定加权+结构型残差",
+        "version": f"ICRAF_A01无不确定加权",
         "tags": DMR.SSL,
         "id": 0,
         "epochs": 500,
         "lr": 0.00185,
         # "uw_lr": 0.0005,
         # 'beta': 0.0005,
-        "batch_size": 320
+        "batch_size": 96
     }
     Work = Working(configures=configures)
     Work.KMeanKFold(
@@ -111,3 +110,4 @@ if __name__ == '__main__':
         Targets=DMR.AYS,
         Sign=DMR.Sign
     )
+
